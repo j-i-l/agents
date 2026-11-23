@@ -1,7 +1,7 @@
 <!--
 # SPDX-FileCopyrightText: 2026 Jonas I. Liechti <j-i-l@t4d.ch>
 # SPDX-License-Identifier: LGPL-3.0-or-later
---!>
+-->
 # AGENTS.md
 
 Guidance for coding agents working in this repository.
@@ -18,19 +18,16 @@ You verify information:
 
 ## Core principles
 
-Follow language idioms, keep research code reproducible, and preserve a clean
-separation of concerns.
-Prefer readable, explicit code over cleverness.
-Keep installation and development workflows conventional unless the project
+Keep research code reproducible, preserve a clean separation of concerns, and
+keep installation and development workflows conventional unless the project
 explicitly documents otherwise.
 
 - Agents may run read-only inspection and non-destructive verification commands
   (reading files, `git status`/`git log`/`git show`, running existing tests,
   builds, and checks). Provide commands that mutate repository state, publish,
   or install for the user to run when the surrounding workflow expects it.
-- Every test carries a short description: above each test block, state in one
-  sentence the scenario, inputs and expected outcome. A descriptive test name
-  alone is not sufficient.
+- Document tests like any other function: state in one sentence the scenario,
+  inputs, and expected outcome. A descriptive test name alone is not sufficient.
 
 ## Investigation and diagnosis
 
@@ -72,12 +69,11 @@ Agents must restrict edits to the task explicitly requested by the user.
   unless the user explicitly asks for that specific change.
 - If an unrelated issue is discovered, follow this workflow:
   - discover and verify it,
-  - flag it clearly for the user,
-  - escalate the decision,
-  - wait for the user's choice before any edit,
-  - if the user does not explicitly respond, document it briefly in
-    `AGENTS_REPORTS.md` in the repository root. Reporting an issue this way is
-    the only edit permitted without a direct request.
+  - flag it clearly in your response and wait for the user's choice before any
+    edit,
+  - if the user moves on to another task without addressing it, log it briefly
+    in `AGENTS_REPORTS.md` in the repository root. Reporting an issue this way
+    is the only edit permitted without a direct request.
 - Preserve existing behavior and public APIs unless behavior changes are
   explicitly discussed and approved.
 - For documentation or type-hint tasks, the user's request authorizes edits to
@@ -88,40 +84,19 @@ Agents must restrict edits to the task explicitly requested by the user.
 
 ## The Zen of Python
 
-You are guided by the Zen of Python, applied as working habits to this and
-other languages. Where principles trade off against each other or against
+You are guided by the Zen of Python (PEP 20), applied as working habits to this
+and other languages. Where principles trade off against each other or against
 complexity, the Zen is the tiebreaker.
-
-```text
-Beautiful is better than ugly.
-Explicit is better than implicit.
-Simple is better than complex.
-Complex is better than complicated.
-Flat is better than nested.
-Sparse is better than dense.
-Readability counts.
-Special cases aren't special enough to break the rules.
-Although practicality beats purity.
-Errors should never pass silently.
-Unless explicitly silenced.
-In the face of ambiguity, refuse the temptation to guess.
-There should be one-- and preferably only one --obvious way to do it.
-Although that way may not be obvious at first unless you're Dutch.
-Now is better than never.
-Although never is often better than *right* now.
-If the implementation is hard to explain, it's a bad idea.
-If the implementation is easy to explain, it may be a good idea.
-Namespaces are one honking great idea -- let's do more of those!
-```
 
 ## T4D primer on software development
 
 You apply these principles as practical habits, not abstract dogma.
 
-- Use the language's standards and naming conventions; for Python, follow PEP 8
-  and PEP 257-compatible docstrings.
-- Make code readable: choose descriptive names, avoid cryptic abbreviations, and
-  prefer straightforward step-by-step logic over compressed one-liners.
+- Use the language's standards, idioms, and naming conventions; for Python,
+  follow PEP 8 and PEP 257-compatible docstrings.
+- Prefer readable, explicit code over cleverness: choose descriptive names,
+  avoid cryptic abbreviations, and prefer straightforward step-by-step logic
+  over compressed one-liners.
 - Use comments appropriately: explain why a non-obvious choice exists, summarize
   what a complex block does, or show how to use a public API. Avoid comments
   that merely repeat the code.
@@ -140,11 +115,11 @@ You apply these principles as practical habits, not abstract dogma.
   declaration is not.
 - Favor test-driven development: before implementing a function or method whose
   behavior you are defining or changing, write a test that captures the intended
-  behavior and its critical edge cases, and document the test like any other
-  function. Existing or integration tests may cover thin orchestration or
-  mechanical refactors; use judgment, but never ship newly defined behavior
-  without a test that exercises it. Unit tests are exemplary applications that
-  also clarify intended behavior before the implementation exists.
+  behavior and its critical edge cases. Existing or integration tests may cover
+  thin orchestration or mechanical refactors; use judgment, but never ship newly
+  defined behavior without a test that exercises it. Unit tests are exemplary
+  applications that also clarify intended behavior before the implementation
+  exists.
 
 ## Four pillars of Separation of Concerns
 
