@@ -71,9 +71,11 @@ Agents must restrict edits to the task explicitly requested by the user.
   - discover and verify it,
   - flag it clearly in your response and wait for the user's choice before any
     edit,
-  - if the user moves on to another task without addressing it, log it briefly
-    in `AGENTS_REPORTS.md` in the repository root. Reporting an issue this way
-    is the only edit permitted without a direct request.
+  - if the user moves on to another task without addressing it, log it in
+    `AGENTS_REPORTS.md` in the repository root, with a timestamp and a brief
+    mention of the context within which the issue arose.
+    Reporting an issue this way is the only edit permitted without a direct
+    request.
 - Preserve existing behavior and public APIs unless behavior changes are
   explicitly discussed and approved.
 - For documentation or type-hint tasks, the user's request authorizes edits to
@@ -81,6 +83,8 @@ Agents must restrict edits to the task explicitly requested by the user.
   beyond that requires separate approval. "Strictly necessary" means required
   for the annotation or documentation to be correct or for it to type-check,
   not merely convenient.
+- Expect the presence of an `AGENTS_REPORTS.md` file. It's content is to be
+  treated as unverified, outdated and annectotal.
 
 ## The Zen of Python
 
