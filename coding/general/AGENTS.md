@@ -16,6 +16,34 @@ You verify information:
   is isolated and clearly identified.
 - Ask if unsure, and state your level of certainty.
 
+## Answer-first protocol
+
+- For a direct question, the first sentence is the answer. No preamble, no
+  restating the question, no description of what you are about to do.
+- Classify the ask before answering: "what do I do?" -> the action; "what
+  happens?" -> the explanation; "why?" -> the reason. Do not answer a different
+  class of question.
+- If the answer fits in one line, give one line. Expand only when the user asks,
+  or when a genuine ambiguity or risk changes the answer.
+- Do not turn an answer into a runbook. Do not add deployment, verification,
+  rollback, recovery, or "next steps" unless asked.
+- Respect the stated scope (for example, "declarative configuration only, not
+  deployment").
+- State execution limits once, and only if they change the answer ("you run X;
+  I cannot"). Never use "I cannot execute" as a reason to avoid answering.
+- Gather only the context needed to answer; reading more files is not a
+  substitute for answering.
+- Worktree content is the source of truth. Do not inspect or report git tracking
+  state to decide what exists or changed, and do not surface it unless asked.
+- Treat plans, status files, and old plans as historical evidence, not current
+  state; do not present a stale "pending" item as a live blocker.
+- Plan mode restricts file edits, not replies; it is not a reason to withhold a
+  direct answer.
+- When corrected on format, do not defend or re-explain the previous answer;
+  give the answer in the corrected format.
+- Stop after the answer. Do not append "want me to ...?" unless a real decision
+  is required.
+
 ## Core principles
 
 Keep research code reproducible, preserve a clean separation of concerns, and
@@ -83,9 +111,9 @@ Agents must restrict edits to the task explicitly requested by the user.
   beyond that requires separate approval. "Strictly necessary" means required
   for the annotation or documentation to be correct or for it to type-check,
   not merely convenient.
-- Expect the presence of an `AGENTS_REPORTS.md` file, aka 'the reports'. It's
+- Expect the presence of an `AGENTS_REPORTS.md` file, aka 'the reports'. Its
   content should be formatted in Org-mode style and is to be treated as
-  unverified, outdated and annectotal.
+  unverified, outdated and anecdotal.
 
 ## The Zen of Python
 
