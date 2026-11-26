@@ -72,8 +72,9 @@ Agents must restrict edits to the task explicitly requested by the user.
   - flag it clearly in your response and wait for the user's choice before any
     edit,
   - if the user moves on to another task without addressing it, log it in
-    `AGENTS_REPORTS.md` in the repository root, with a timestamp and a brief
-    mention of the context within which the issue arose.
+    `AGENTS_REPORTS.md` in the repository root, include timestamp, branch name,
+    last commit SHA and a brief mention of the context within which the issue
+    arose.
     Reporting an issue this way is the only edit permitted without a direct
     request.
 - Preserve existing behavior and public APIs unless behavior changes are
