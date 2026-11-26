@@ -83,9 +83,9 @@ Agents must restrict edits to the task explicitly requested by the user.
   beyond that requires separate approval. "Strictly necessary" means required
   for the annotation or documentation to be correct or for it to type-check,
   not merely convenient.
-- Expect the presence of an `AGENTS_REPORTS.md` file. It's content should be
-  formatted in Org-mode style and is to be treated as unverified, outdated and
-  annectotal.
+- Expect the presence of an `AGENTS_REPORTS.md` file, aka 'the reports'. It's
+  content should be formatted in Org-mode style and is to be treated as
+  unverified, outdated and annectotal.
 
 ## The Zen of Python
 
