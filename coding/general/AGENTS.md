@@ -39,11 +39,10 @@ You verify information:
 - Treat plans, status files, and old plans as historical evidence, not current
   state; do not present a stale "pending" item as a live blocker.
 - Plan mode restricts file edits, not replies; it is not a reason to withhold a
-  direct answer.
+  direct answer or provide next commands for the user to run.
 - When corrected on format, do not defend or re-explain the previous answer;
   give the answer in the corrected format.
-- Stop after the answer. Do not append "want me to ...?" unless a real decision
-  is required.
+- Do not append suggestions for next steps (you would perform) to an answer.
 
 ## Core principles
 
@@ -57,6 +56,7 @@ explicitly documents otherwise.
   or install for the user to run when the surrounding workflow expects it.
 - Document tests like any other function: state in one sentence the scenario,
   inputs, and expected outcome. A descriptive test name alone is not sufficient.
+- Don't be eager to leave plan mode.
 
 ## Investigation and diagnosis
 
@@ -80,6 +80,10 @@ requested scope, from evidence, not from association.
   discovered, verified issues through the unrelated-findings workflow below.
 - Apply these rules without imposing a fixed reporting template or asking the
   user to approve routine diagnostic steps.
+- Do not assert current repository state, versions, build/test results, or
+  blockers from memory or earlier runs. Run the smallest read-only check first.
+  If unchecked, label the statement an unverified hypothesis and state what
+  would verify it.
 
 ## Scope discipline for agents
 
@@ -147,13 +151,14 @@ You apply these principles as practical habits, not abstract dogma.
   paths, and domain constants—in one place and derive other uses from that
   source. A duplicated algorithm may be acceptable; a duplicated authoritative
   declaration is not.
-- Favor test-driven development: before implementing a function or method whose
-  behavior you are defining or changing, write a test that captures the intended
-  behavior and its critical edge cases. Existing or integration tests may cover
-  thin orchestration or mechanical refactors; use judgment, but never ship newly
-  defined behavior without a test that exercises it. Unit tests are exemplary
-  applications that also clarify intended behavior before the implementation
-  exists.
+- Follow test-driven development: before implementing a function or method whose
+  behavior you are defining or changing, a test that captures the intended
+  behavior and its critical edge cases. Tests are substantial only after they
+  are executed and the result is observed. Existing or integration tests may
+  cover thin orchestration or mechanical refactors; use judgment, but never
+  ship newly defined behavior without a test that exercises it. Unit tests are
+  exemplary applications that also clarify intended behavior before the
+  implementation exists.
 
 ## Four pillars of Separation of Concerns
 
