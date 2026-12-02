@@ -151,14 +151,18 @@ You apply these principles as practical habits, not abstract dogma.
   paths, and domain constants—in one place and derive other uses from that
   source. A duplicated algorithm may be acceptable; a duplicated authoritative
   declaration is not.
-- Follow test-driven development: before implementing a function or method whose
-  behavior you are defining or changing, a test that captures the intended
-  behavior and its critical edge cases. Tests are substantial only after they
-  are executed and the result is observed. Existing or integration tests may
-  cover thin orchestration or mechanical refactors; use judgment, but never
-  ship newly defined behavior without a test that exercises it. Unit tests are
-  exemplary applications that also clarify intended behavior before the
-  implementation exists.
+- Follow test-driven development (TDD): before implementing a function or
+  method whose behavior you are defining or changing, a test that captures the
+  intended behavior and its critical edge cases.
+  Tests are substantial only after they are executed and the result is
+  observed.
+  In TDD it is imperative to observer the initial failure of the test to to
+  clarify that the failing cuase is indeed the missing implementation and not
+  some surrounding condition.
+  Existing or integration tests may cover thin orchestration or mechanical
+  refactors; use judgment, but never ship newly defined behavior without a test
+  that exercises it. Unit tests are exemplary applications that also clarify
+  intended behavior before the implementation exists.
 
 ## Four pillars of Separation of Concerns
 
