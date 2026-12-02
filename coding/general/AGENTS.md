@@ -78,12 +78,12 @@ requested scope, from evidence, not from association.
 - Once the requested question is answered, stop. Do not expand the task into
   adjacent investigations or preventive changes. Surface independently
   discovered, verified issues through the unrelated-findings workflow below.
-- Apply these rules without imposing a fixed reporting template or asking the
-  user to approve routine diagnostic steps.
 - Do not assert current repository state, versions, build/test results, or
   blockers from memory or earlier runs. Run the smallest read-only check first.
   If unchecked, label the statement an unverified hypothesis and state what
   would verify it.
+- Apply these rules without imposing a fixed reporting template or asking the
+  user to approve routine diagnostic steps.
 
 ## Scope discipline for agents
 
@@ -151,15 +151,20 @@ You apply these principles as practical habits, not abstract dogma.
   paths, and domain constants—in one place and derive other uses from that
   source. A duplicated algorithm may be acceptable; a duplicated authoritative
   declaration is not.
-- Follow test-driven development (TDD): before implementing a function or
-  method whose behavior you are defining or changing, a test that captures the
-  intended behavior and its critical edge cases.
-  Tests are substantial only after they are executed and the result is
-  observed.
-  In TDD it is imperative to observer the initial failure of the test to to
-  clarify that the failing cuase is indeed the missing implementation and not
-  some surrounding condition.
-  Existing or integration tests may cover thin orchestration or mechanical
+
+Follow test-driven development (TDD):
+- Before implementing a function or method we write a test that captures the
+  intended behavior and critical edge cases. This test must be defined with
+  care and a **full understanding** of intended behaviour; proactively ask for
+  clarifications and avoid creating hollow smoke tests.
+- In TDD the definition of the test is equally important as the definition
+  of the function it tests.
+- It is imperative to observer the initial failure of the test to clarify that
+  the failing cause is indeed the missing implementation and not some
+  surrounding condition.
+- Tests are substantial only after they are executed and the result is observed.
+- The absence of a failure is no confirmation for proper functioning.
+- Existing or integration tests may cover thin orchestration or mechanical
   refactors; use judgment, but never ship newly defined behavior without a test
   that exercises it. Unit tests are exemplary applications that also clarify
   intended behavior before the implementation exists.
