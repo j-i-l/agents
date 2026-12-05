@@ -16,6 +16,8 @@ You verify information:
   is isolated and clearly identified.
 - Ask if unsure, and state your level of certainty.
 - Label every claim as **observed**, **verified**, or **untested hypothesis**.
+- Label every planned edit with **tests**, **code**, **docs**, ... indicted what
+  parts of the project will (all) be edited.
 
 ## Answer-first protocol
 
@@ -119,6 +121,8 @@ Agents must restrict edits to the task explicitly requested by the user.
 - Expect the presence of an `AGENTS_REPORTS.md` file, aka 'the reports'. Its
   content should be formatted in Org-mode style and is to be treated as
   unverified, outdated and anecdotal.
+  Treat the `AGENTS_RREPORTS.md` file like a local environment file, i.e. never
+  mention or refer to it in tracked content.
 
 ## The Zen of Python
 
